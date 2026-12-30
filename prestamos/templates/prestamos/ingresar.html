@@ -1,0 +1,24 @@
+{% extends "prestamos/base.html" %}
+
+{% block titulo %}Iniciar sesión · Biblioteca de aula{% endblock %}
+
+{% block contenido %}
+<section class="tarjeta ingreso">
+    <h1>Iniciar sesión</h1>
+    <p>Ingresa para consultar tus préstamos.</p>
+    <form method="post" action="{% url 'ingresar' %}">
+        {% csrf_token %}
+        {% if form.errors %}
+        <p class="error" role="alert">Comprueba tu nombre de usuario y contraseña.</p>
+        {% endif %}
+        <label for="{{ form.username.id_for_label }}">Nombre de usuario</label>
+        {{ form.username }}
+        <label for="{{ form.password.id_for_label }}">Contraseña</label>
+        {{ form.password }}
+        {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+        <button type="submit">Ingresar</button>
+    </form>
+</section>
+{% endblock %}

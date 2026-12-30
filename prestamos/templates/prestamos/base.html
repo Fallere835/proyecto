@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Biblioteca de aula{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'prestamos/estilos.css' %}">
+</head>
+<body>
+    <header class="encabezado">
+        <div class="contenedor barra">
+            <span class="marca">Biblioteca de aula</span>
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'salir' %}">
+                {% csrf_token %}
+                <button class="secundario" type="submit">Cerrar sesión</button>
+            </form>
+            {% endif %}
+        </div>
+    </header>
+    <main class="contenedor">
+        {% block contenido %}{% endblock %}
+    </main>
+</body>
+</html>

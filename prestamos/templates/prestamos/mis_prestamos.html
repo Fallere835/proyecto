@@ -1,0 +1,35 @@
+{% extends "prestamos/base.html" %}
+
+{% block titulo %}Mis préstamos · Biblioteca de aula{% endblock %}
+
+{% block contenido %}
+<section class="tarjeta">
+    <h1>Mis préstamos</h1>
+    <p>Cuenta: <strong>{{ user.username }}</strong></p>
+    <p><a class="boton" href="{% url 'exportar_prestamos' %}">Exportar a Excel</a></p>
+    {% if prestamos %}
+    <div class="tabla">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Libro</th>
+                    <th scope="col">Fecha de préstamo</th>
+                    <th scope="col">Devolución prevista</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for prestamo in prestamos %}
+                <tr>
+                    <td>{{ prestamo.titulo }}</td>
+                    <td>{{ prestamo.fecha_prestamo|date:"d/m/Y" }}</td>
+                    <td>{{ prestamo.fecha_devolucion|date:"d/m/Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="estado">Aún no tienes préstamos registrados.</p>
+    {% endif %}
+</section>
+{% endblock %}
